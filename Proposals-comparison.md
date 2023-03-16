@@ -29,7 +29,7 @@
 Whether the server has direct access to that information. Some side channels such as timing are noted, but that is not exhaustive.
 | | SecureDrop | Signal | New |
 |-|-|-|-|
-| Journalists accounts | Yes (username/password) | Yes |(keys/prekeys) | Yes (keys/prekeys) |
+| Journalists accounts | Yes (username/password) | Yes | Yes (keys/prekeys) |
 | Source accounts | Yes (codename) | Yes (encrypted blob on server) | No |
 | Conversations/Groups | Yes | Yes (ZKGroups, only the number is supposedly known) | No |
 | Message content | No (NO FS) | No (Partial FS) | No (Partial FS) |
