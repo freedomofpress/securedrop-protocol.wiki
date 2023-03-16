@@ -6,6 +6,31 @@ In considering SecureDrop as its full ecosystem it is quite hard to differentiat
  * _Signal_ is the SecureDrop Signal Next gen protocol as per specification in the corresponding document.
  * _New_ is the proof of concept in this repository.
 
+### Design Goals
+#### SecureDrop
+The original SecureDrop has proven to be an invaluable tool and perfectly filled a gap that enabled a better and more secure world for journalists and sources alike. However, significant time has passed since its original design and we have now new technologies, possibilies and threats.
+
+#### Signal
+Taken directly from the design doc:
+> * [Migrate](https://latacora.micro.blog/2019/07/16/the-pgp-problem.html) [away](https://blog.cryptographyengineering.com/2014/08/13/whats-matter-with-pgp/) from [the](https://blog.filippo.io/giving-up-on-long-term-pgp/) [GnuPG](https://cryptologie.net/article/502/alternatives-to-pgp/) [ecosystem](https://cryptologie.net/article/487/a-history-of-end-to-end-encryption-and-the-death-of-pgp/) ([ticket](https://github.com/freedomofpress/securedrop/issues/3281)) to a system that provides forward secrecy.
+> * Significantly reduce metadata stored on the SecureDrop server.
+> * Enable per-journalist keys.
+> * Provide end-to-end encryption. The server would no longer see the plaintext of messages or submissions at any time.
+> * Hide metadata about which sources are talking to which journalists from the server.
+> * Move toward an eventually untrusted SecureDrop server.
+
+The document states also a list of **non-goals** for the scope of that iteration of the SecureDrop/Signal protocol design:
+> * Protect the integrity of source client-side code with a signature from the release key to defend against client-side code modification/replacement and watering hole attacks launched from a compromised application server.
+> * Hiding time information from the server (e.g., upload of X MB file occurred at time Y).
+> * Enable the SecureDrop application server to be completely untrusted or enable hosted SecureDrop.
+
+#### New
+The project in this repository inherits all the goals of the SecureDrop/Signal version. Furthermore it tries to address a few of its non goals:
+ * Partial attachment metadata hiding with slicing and padding (passive time correlation might be addresses in the implementation, active time correlation remains an issue)
+ * Enable SecureDrop server to be untrusted and hosted in potentially hostile environments (public clouds)
+
+Finally, the _source client code verification_ while not a direct goal of this design, it is considered complementary. The threat model and the assumption are being reported giving that as existing (for both _Signal_ and _New_). Thus, while it is out of scope here, it MUST exists.
+
 ## Assumptions
 | | SecureDrop | Signal | New |
 |-|-|-|-|
