@@ -18,7 +18,13 @@ In considering SecureDrop as its full ecosystem it is quite hard to differentiat
 | FPF must sign (and revoke) Newsrooms keys | No | No | Yes (but we must allow unsigned but manually verified ones) |
 | The server is physically in control of the Newsroom | Yes | Yes | No |
 
-
+## Scalability
+| | SecureDrop | Signal | New |
+|-|-|-|-|
+| Distributed infrastructure (multiple servers) | No | No | No |
+| Number of source accounts | Limited | Limited | Unlimited |
+| Number of messages on the server | Unlimited | Unlimited | Limited (the challenge/responses cannot grow over a few thousands) |
+| Attachments | Depends on server resources | Same as SD. | Same as SD. | 
 
 ## Encryption
 | | SecureDrop | Signal | New |
