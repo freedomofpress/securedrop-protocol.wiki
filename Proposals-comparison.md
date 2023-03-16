@@ -41,8 +41,8 @@
 ### Server
 | | SecureDrop | Signal | New |
 |-|-|-|-|
-| Can gather plaintext metadata | Yes (number of sources, number of submissions, number of messages, number of attachments, filesystem timestamps) | Yes (Number of source accounts, number of ZKGroups, number of messages, messages destinations) | Yes (total number of messages and attachments parts) |
-| Can attack sources | Yes social engineering on activating JavaScript/downloading and running malicious files) | No (with client side code verification) | No (with client side code verification) |
+| Can gather plaintext metadata | Yes (number of sources, number of submissions, number of messages, number of attachments, filesystem timestamps) | Yes (number of source accounts, number of ZKGroups, number of messages, messages destinations) | Yes (total number of messages and attachments parts) |
+| Can attack sources | No (with JavaScript disabled) | No (with client side code verification) | No (with client side code verification) |
 | Can attack journalists | No (with the SD Client) | No (with a client) | No (with a client) |
 | Can gather plaintext submission with a passive attack | No | No | No |
 | Can gather plaintext submissions with an active attack | Yes | Yes (but it should be detected by clients as a new party added to the group) | No |
