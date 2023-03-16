@@ -1,4 +1,26 @@
-# Encryption
+### Premise
+In considering SecureDrop as its full ecosystem it is quite hard to differentiate different architectural proposals, as they are not just encryption schemes but fully fledged _systems_. As such, many comparisons might be unfair as any matrix would try to find a common base for something that has different requirements and assumptions. Still such comparison could be useful for describing those _system_ and coming to a shared understanding of the core differences.
+
+### Legend
+ * _SecureDrop_ is the existing implementation.
+ * _Signal_ is the SecureDrop Signal Next gen protocol as per specification in the corresponding document.
+ * _New_ is the proof of concept in this repository.
+
+## Assumptions
+| | SecureDrop | Signal | New |
+|-|-|-|-|
+| Journalists must use a dedicated client | Partial (only pilot) | Yes | Yes |
+| Sources must use some sort of client (besides Tor Browser) | No | Yes | Yes |
+| Sources must keep JavaScript enable | No | Yes (code verification?) | Yes (code verification?) |
+| FPF must sign the Onion Names | Yes | Yes | Yes |
+| FPF must sign updates/releases | Yes | Yes | Yes |
+| FPF must sign/distribute the JavaScript source client | No | Yes | Yes |
+| FPF must sign (and revoke) Newsrooms keys | No | No | Yes (but we must allow unsigned but manually verified ones) |
+| The server is physically in control of the Newsroom | Yes | Yes | No |
+
+
+
+## Encryption
 | | SecureDrop | Signal | New |
 |-|-|-|-|
 | End to End | No (encryption happens on server)| Yes | Yes |
@@ -66,7 +88,7 @@ Whether the server has direct access to that information. Some side channels suc
 ## Trusted parties
 ### FPF
  * SecureDrop: Can sign releases and push malicious updates.
- * Signal: Same as SD. In addition can sign source Javascript web client.
+ * Signal: Same as SD. In addition can sign source JavaScript web client.
  * New: Same as Signal. In addition can sign Newsrooms' keys.
 ### Newsroom
  * SecureDrop: Maintains the server.
@@ -75,5 +97,5 @@ Whether the server has direct access to that information. Some side channels suc
 
 ### Journalists
  * SecureDrop: Share the same submission GPG key.
- * Signal: Individual keys with PFS.
- * New: Individual keys with PFS.
+ * Signal: Individual keys with FS.
+ * New: Individual keys with FS.
