@@ -2,9 +2,11 @@
 | | SecureDrop | Signal | New |
 |-|-|-|-|
 | End to End | No (encryption happens on server)| Yes | Yes |
-| Journalist to Source FS | No | Yes* | No |
-| Source to Journalist FS | No | Yes | Yes |
-| Server Deniability | No (source account exists) | No (source encrypted blob exists) | yes (if there are no journalist replies) |
+| Journalist to Source FS (one server snapshot) | No | Yes* | No |
+| Journalist to Source FS (multiple server snapshots) | No | No | No |
+| Source to Journalist FS (one server snapshot) | No | Yes | Yes |
+| Source to Journalist FS (multiple server snapshots) | No | Yes | Yes |
+| Server Deniability | No (source account exists) | No (source encrypted blob exists) | Yes (if there are no journalist replies) |
 
 # Roles
 | | SecureDrop | Signal | New |
