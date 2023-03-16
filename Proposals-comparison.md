@@ -26,6 +26,7 @@
 
 # Metadata
 ## Server Plaintext Metadata
+Whether the server has direct access to that information. Some side channels such as timing are noted, but that is not exhaustive.
 | | SecureDrop | Signal | New |
 |-|-|-|-|
 | Journalists accounts | Yes (username/password) | Yes |(keys/prekeys) | Yes (keys/prekeys) |
