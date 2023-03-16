@@ -10,8 +10,8 @@
 | Source to Journalist Peer Authentication | No (unless pre encrypted and manually checked | No (unless manually checked for every journalist in the group) | Yes (with the hierarchical PKI) |
 | Server Transparency Check (is the server behaving honestly?) | No | Partial | Partial |
 
-* Given as a Yes for fairness in the comparison though it would still be debatable. For Forward Secrecy keys to be discarded the source would need to login, decrypt a message and then update the encrypted binary blob of its account on the server discarding the ephemeral keys. How much that is realistic is left open.
-** By Server Deniability here we mean whether or not, either having a copy of the server or as an anonymous internet user, given the source passphrase, it is possible to prove that such source exists. In the _New_ version, it would be also thus impossible to distinguish a source that never existed, from one that has no pending incoming messages leading to UX consequences.
+_*_ Given as a Yes for fairness in the comparison though it would still be debatable. For Forward Secrecy keys to be discarded the source would need to login, decrypt a message and then update the encrypted binary blob of its account on the server discarding the ephemeral keys. How much that is realistic is left open.
+_**_ By Server Deniability here we mean whether or not, either having a copy of the server or as an anonymous internet user, given the source passphrase, it is possible to prove that such source exists. In the _New_ version, it would be also thus impossible to distinguish a source that never existed, from one that has no pending incoming messages leading to UX consequences.
 
 # Infrastructure
 | | SecureDrop | Signal | New |
