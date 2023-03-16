@@ -49,11 +49,11 @@
 
 ## Trusted parties
 ### FPF
- * SecureDrop: FPF can sign releases and push malicious updates.
+ * SecureDrop: Can sign releases and push malicious updates.
  * Signal: Same as SD. In addition can sign source Javascript web client.
  * New: Same as Signal. In addition can sign Newsrooms' keys.
 ### Newsroom
- * SecureDrop: Maintain the server.
+ * SecureDrop: Maintains the server.
  * Signal: Same as SD, enrolls journalists in groups.
  * New: Same as SD, signs journalists keys for enrollment.
 
