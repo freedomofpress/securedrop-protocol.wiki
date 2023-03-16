@@ -2,12 +2,21 @@
 | | SecureDrop | Signal | New |
 |-|-|-|-|
 | End to End | No (encryption happens on server)| Yes | Yes |
-| Journalist to Source FS (one server snapshot) | No | Yes* | No |
+| Journalist to Source FS (one server snapshot) | No | Yes | No |
 | Journalist to Source FS (multiple server snapshots) | No | No | No |
 | Source to Journalist FS (one server snapshot) | No | Yes | Yes |
 | Source to Journalist FS (multiple server snapshots) | No | Yes | Yes |
 | Server Deniability | No (source account exists) | No (source encrypted blob exists) | Yes (if there are no journalist replies) |
+| Source to Journalist Peer Authentication | No (unless pre encrypted and manually checked | No (unless manually checked for every journalist in the group) | Yes (with the hierarchical PKI) |
+| Server Transparency Check (is the server behaving honestly?) | No | Partial | Partial |
 
+# Infrastructure
+| | SecureDrop | Signal | New |
+|-|-|-|-|
+| Server Setup | Server must be trusted. Classical physical deployment with Server, Firewall and Monitor. | Can the server be untrusted with source client verification? (not sure) | Cloud or remote deployment in scope for threat model. (untrusted server) |
+| Newsrooms | Admin machine | Admin machine | Admin machine + PKI deployment |
+| Journalists | Shared Workstation | Individual Workstations | Individual Workstations |
+| FPF | Update/Release infra + onion names. | Update/Release infra + onion names + source code verification. | Update/Release infra + onion names + source code verification + PKI for journalist keys authentication. |
 # Roles
 | | SecureDrop | Signal | New |
 |-|-|-|-|
