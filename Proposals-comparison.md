@@ -29,6 +29,8 @@ The project in this repository inherits all the goals of the SecureDrop/Signal v
  * Partial attachment metadata hiding with slicing and padding (passive time correlation might be addresses in the implementation, active time correlation remains an issue)
  * Enable SecureDrop server to be untrusted and hosted in potentially hostile environments (public clouds)
 
+While the difference is mostly this last point, it is crucial for the reasoning behind the custom protocol: by allowing SecureDrop to be hosted in public clouds or third parties, without compromising in its security or metadata leakage, the hope is to ease adoption worldwide and reduce entry and management costs. A fraction of that burden is shifted on FPF (for the PKI infrastructure) and another small fraction is shifted on the Newsrooms which will need proper procedures for enrolling and offboarding journalists (journalist key signing/revoking). At the same time, the server could potentially be deployed in a $5 DigitalOcean instance without (hopefully) sacrificing any of the properties stated later on.
+
 Finally, the _source client code verification_ while not a direct goal of this design, it is considered complementary. The threat model and the assumption are being reported giving that as existing (for both _Signal_ and _New_). Thus, while it is out of scope here, it MUST exists.
 
 ## Assumptions
@@ -62,6 +64,8 @@ Finally, the _source client code verification_ while not a direct goal of this d
 | Server Deniability** | No (source account exists) | No (source encrypted blob exists) | Yes (if there are no journalist replies) |
 | Source to Journalist Peer Authentication | No (unless pre encrypted and manually checked | No (unless manually checked for every journalist in the group) | Yes (with the hierarchical PKI) |
 | Server Transparency Check (is the server behaving honestly?) | No | Partial | Partial |
+| Custom encryption scheme | Yes | Partial | Yes |
+| Custom cryptographic primitives | No | No | Partial (only for chall/resp) |
 
 _*_ Given as a Yes for fairness in the comparison though it would still be debatable. For Forward Secrecy keys to be discarded the source would need to login, decrypt a message and then update the encrypted binary blob of its account on the server discarding the ephemeral keys. How much that is realistic is left open.
 
