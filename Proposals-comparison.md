@@ -56,6 +56,9 @@ Whether the server has direct access to that information. Some side channels suc
 | Can attack journalists | No (with the SD Client) | No (with a client) | No (with a client) |
 | Can gather plaintext submission with a passive attack | No | No | No |
 | Can gather plaintext submissions with an active attack | Yes | Yes (but it should be detected by clients as a new party added to the group) | No |
+| Can gather plaintext journalists responses | Yes | No | No |
+| Can gather sources information | Partial | Partial | No |
+
 
 ## Trusted parties
 ### FPF
