@@ -16,10 +16,6 @@
 | Journalists | Fetch and reply to submissions, shared workstation and/or shared SD accounts. | Support both SD and account/workstation sharing (although discouraged). No more web journalist interface. | Journalists must have individual workstations and individuals keys signed by the Newsroom (sharing is technically supported, but it is a bad idea all around).
 
 # Metadata
-
-| | SecureDrop | Signal | New |
-|-|-|-|-|
-
 ## Server Plaintext Metadata
 | | SecureDrop | Signal | New |
 |-|-|-|-|
