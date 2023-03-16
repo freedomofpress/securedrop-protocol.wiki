@@ -2,7 +2,7 @@
 | | SecureDrop | Signal | New |
 |-|-|-|-|
 | End to End | No (encryption happens on server)| Yes | Yes |
-| Journalist to Source FS (one server snapshot) | No | Yes | No |
+| Journalist to Source Forward Secrecy (one server snapshot) | No | Yes | No |
 | Journalist to Source FS (multiple server snapshots) | No | No | No |
 | Source to Journalist FS (one server snapshot) | No | Yes | Yes |
 | Source to Journalist FS (multiple server snapshots) | No | Yes | Yes |
