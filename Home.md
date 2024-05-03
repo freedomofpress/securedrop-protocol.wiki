@@ -1,1 +1,1 @@
-Welcome to the securedrop-poc wiki!
+Welcome to the securedrop-protocol wiki!
