@@ -93,6 +93,68 @@ Here's what we know how to do now:
 | Extract a crate/module/member                                                               | It can't panic                                     | Denial of service; secret-dependent oracles                 |
 | Translate assertions into hax annotations (pre- and post-conditions, loop invariants, etc.) | These properties are enforced at verification time | Denial of service; secret-dependent oracles; logical errors |
 
+Here's an [example] of a hax annotation in context, along with a narration of what it provides (and can eliminate):
+
+```rust
+#[cfg_attr(hax, hax_lib::requires(
+    sk.encode().len() == XWING_PRIVATE_KEY_LEN &&
+    pk.encode().len() == XWING_PUBLIC_KEY_LEN
+))]
+// ...implies (discharged by postconditions axiomatized in the proof stub
+// `Libcrux_kem.fsti`)...
+#[cfg_attr(hax, hax_lib::ensures(|result| result.is_ok()))]
+/// Helper, convert libcrux type to our key types
+fn typed(
+    sk: PrivateKey,
+    pk: PublicKey,
+) -> Result<(XWingPrivateKey, XWingPublicKey), anyhow::Error> {
+    // Convert to our types
+    let private_key_bytes = sk.encode();
+    let public_key_bytes = pk.encode();
+
+
+    // Validate key sizes (XWING should have consistent sizes)
+    if private_key_bytes.len() != XWING_PRIVATE_KEY_LEN
+        || public_key_bytes.len() != XWING_PUBLIC_KEY_LEN
+    {
+        // 1. This branch is skipped if the conditions are met dynamically.
+        //
+        // 2. Implication: this branch is *unreachable* based on the
+        //    postconditions of `encode()` assumed (in the stub) or subsequently
+        //    proven (by the crate itself).
+        //
+        // 3. Implication: this conditional and the error-handling below are
+        //    unnecessary if the postconditions of `encode()` are proven (by the
+        //    crate itself), and this function can return `(private_key,
+        //    public_key)` directly, without wrapping it in a `Result`.
+        #[cfg(hax)]
+        hax_lib::assert!(false);
+
+
+        return Err(anyhow::anyhow!(
+            "Unexpected XWING key sizes: private={}, public={}",
+            private_key_bytes.len(),
+            public_key_bytes.len()
+        ));
+    }
+
+
+    let private_key = XWingPrivateKey::from_bytes(
+        private_key_bytes
+            .try_into()
+            .map_err(|_| anyhow::anyhow!("Failed to convert private key bytes"))?,
+    );
+    let public_key = XWingPublicKey::from_bytes(
+        public_key_bytes
+            .try_into()
+            .map_err(|_| anyhow::anyhow!("Failed to convert public key bytes"))?,
+    );
+
+
+    Ok((private_key, public_key))
+}
+```
+
 **Honorable mention:** On top of Rust's memory safety, the functional style hax
 encourages _discourages_ mutability, which makes protocol state and information
 flow easier to reason about.
@@ -107,6 +169,8 @@ Here's what we're still looking into:
 3. (1)+(2) = "injective construction": Every bytestring the Rust implementation
    will accept corresponds one-to-one with an abstract message in the model.
 
+[example]: 
+https://github.com/freedomofpress/securedrop-protocol/blob/7cb44fc642e8d1eafeeef6b9c801de0efa9cfe9d/securedrop-protocol/protocol-minimal/src/primitives/xwing.rs#L67-L85
 [interfaces]: https://fstar-lang.org/tutorial/book/part3/part3_interfaces.html#interfaces
 [securedrop-protocol#232]: https://github.com/freedomofpress/securedrop-protocol/issues/232
 [`SOUNDNESS.md`]: https://github.com/freedomofpress/securedrop-protocol/blob/main/SOUNDNESS.md
