@@ -1,11 +1,17 @@
 This page is internal (although public) documentation for _how_ we aim to
 achieve the verification goals described in the outward-facing [`SOUNDNESS.md`].
 
+**See also:**
+* [Internal proposal](https://docs.google.com/document/d/1XKqCA54nXftppjGS42JtMjzKWw5AujAFxS0wdlwmCLA/edit?tab=t.0)
+
+
 ## Overview
+
+*As of [`7cb44fc`](https://github.com/freedomofpress/securedrop-protocol/tree/7cb44fc642e8d1eafeeef6b9c801de0efa9cfe9d):*
 
 ```sh-session
 securedrop-protocol/securedrop-protocol/
-├── bench                   # Not verified; depends on protocol-minimal
+├── bench                       # Not verified; depends on protocol-minimal
 │   ├── benches
 │   ├── js
 │   ├── src
@@ -20,11 +26,11 @@ securedrop-protocol/securedrop-protocol/
     │       └── models          # F* modules (*.fsti) extracted from our dependencies ("interfaces")
     │           │               # or generated less deterministically ("stubs")...
     │           └── Makefile    # ...configured here.
-    ├── src                 # Crate source, including hax annotations
+    ├── src                     # Crate source, including hax annotations
     │   ├── keys
     │   ├── primitives
     │   └── wire
-    └── tests               # Not verified
+    └── tests                   # Not verified
 ```
 
 ## How are F\* modules extracted from `protocol-minimal`?
