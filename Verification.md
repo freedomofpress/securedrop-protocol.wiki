@@ -90,8 +90,8 @@ Here's what we know how to do now:
 
 | If we...                                                                                    | then we know that...                               | ...which helps assure against...                            |
 | ------------------------------------------------------------------------------------------- | -------------------------------------------------- | ----------------------------------------------------------- |
-| Extract a crate/module/member                                                               | It can't panic                                     | Denial of service; secret-dependent oracles                 |
-| Translate assertions into hax annotations (pre- and post-conditions, loop invariants, etc.) | These properties are enforced at verification time | Denial of service; secret-dependent oracles; logical errors |
+| Extract a crate/module/member                                                               | [It can't panic][panic-freedom]                                     | Denial of service; secret-dependent oracles                 |
+| Translate assertions into hax [annotations] (pre- and post-conditions, loop invariants, etc.) | These properties are enforced at verification time | Denial of service; secret-dependent oracles; logical errors |
 
 Here's an [example] of a hax annotation in context, along with a narration of what it provides (and can eliminate):
 
@@ -169,9 +169,11 @@ Here's what we're still looking into:
 3. (1)+(2) = "injective construction": Every bytestring the Rust implementation
    will accept corresponds one-to-one with an abstract message in the model.
 
+[annotations]: https://hax.cryspen.com/manual/fstar/tutorial/panic-freedom/
 [example]: 
 https://github.com/freedomofpress/securedrop-protocol/blob/7cb44fc642e8d1eafeeef6b9c801de0efa9cfe9d/securedrop-protocol/protocol-minimal/src/primitives/xwing.rs#L67-L85
 [interfaces]: https://fstar-lang.org/tutorial/book/part3/part3_interfaces.html#interfaces
+[panic-freedom]: https://hax.cryspen.com/manual/fstar/tutorial/panic-freedom/
 [securedrop-protocol#232]: https://github.com/freedomofpress/securedrop-protocol/issues/232
 [`SOUNDNESS.md`]: https://github.com/freedomofpress/securedrop-protocol/blob/main/SOUNDNESS.md
 [supported Rust]: https://github.com/cryspen/hax?tab=readme-ov-file#supported-subset-of-the-rust-language
