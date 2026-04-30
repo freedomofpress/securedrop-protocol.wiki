@@ -84,6 +84,29 @@ stubbing models is that they (a) don't correspond to the crate's actual
 implementation and (b) can't be re-extracted or updated deterministically, so
 extracting is preferable when possible.
 
+## What can we verify (prove) this way?
+
+Here's what we know how to do now:
+
+| If we...                                                                                    | then we know that...                               | ...which helps assure against...                            |
+| ------------------------------------------------------------------------------------------- | -------------------------------------------------- | ----------------------------------------------------------- |
+| Extract a crate/module/member                                                               | It can't panic                                     | Denial of service; secret-dependent oracles                 |
+| Translate assertions into hax annotations (pre- and post-conditions, loop invariants, etc.) | These properties are enforced at verification time | Denial of service; secret-dependent oracles; logical errors |
+
+**Honorable mention:** On top of Rust's memory safety, the functional style hax
+encourages _discourages_ mutability, which makes protocol state and information
+flow easier to reason about.
+
+Here's what we're still looking into:
+
+1. Verified parsing
+
+2. Bridging the Rust implementation to the Tamarin models (via hax's extraction
+   to ProVerif)
+
+3. (1)+(2) = "injective construction": Every bytestring the Rust implementation
+   will accept corresponds one-to-one with an abstract message in the model.
+
 [interfaces]: https://fstar-lang.org/tutorial/book/part3/part3_interfaces.html#interfaces
 [securedrop-protocol#232]: https://github.com/freedomofpress/securedrop-protocol/issues/232
 [`SOUNDNESS.md`]: https://github.com/freedomofpress/securedrop-protocol/blob/main/SOUNDNESS.md
