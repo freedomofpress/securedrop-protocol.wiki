@@ -9,6 +9,10 @@ Dependabot tries to update (1).  It can't update (2), and sometimes we'll want t
 
 ## Build the new `hax` image
 
-## Test extraction
+## Test extraction (and update if needed)
 
-## Test libcrux extraction
+* Will this be prompted in CI?
+
+## Test libcrux extraction (and update if needed)
+
+* Will this be prompted in CI?
