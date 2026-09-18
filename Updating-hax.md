@@ -6,8 +6,13 @@
 
 Dependabot tries to update (1).  It can't update (2), and sometimes we'll want to update `hax-lib` before libcrux does.
 
+Let's say you're updating from `hax-lib@0.3.7` to `hax-lib@0.4.0`....
 
-## Build the new `hax` image
+
+## Build the new `hax` container image
+
+As [documented](https://github.com/freedomofpress/securedrop-protocol#in-a-hax-container).  If you're starting from scratch rather than working on a Dependabot branch, just set `HAX_VER=0.4.0`. 
+
 
 ## Test extraction (and update if needed)
 
