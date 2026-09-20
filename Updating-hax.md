@@ -18,10 +18,12 @@ As [documented](https://github.com/freedomofpress/securedrop-protocol#in-a-hax-c
 ## Test extraction (and update if needed)
 
 In `securedrop-protocol/protocol-minimal`, `CONTAINER=1 make extract` should work as usual.
-* **If it produces a diff:** Commit it, or CI will warn you about the diff.
-* **If it fails:** Our crate has some new incompatibility, probably with the `cargo-hax` toolchain, that will need to be investigated and resolved.
+* **If it produces a diff:** Commit it and push it to the Dependabot branch, or CI will warn you about the diff in the [`Confirm no diff from committed proofs` step](https://github.com/freedomofpress/securedrop-protocol/blob/9d5b3abbb5eaf60d389d8ef199c4e442726b65fe/.github/workflows/hax.yml#L76-L78).
+* **If it fails:** Our crate has some new incompatibility with the new hax version, probably with the `cargo-hax` toolchain, that will need to be investigated and resolved.
 
 
 ## Test libcrux extraction (and update if needed)
 
-* Will this be prompted in CI?
+In `securedrop-protocol/protocol-minimal/proofs/fstar/models`, `CONTAINER=1 make libcrux` should work as usual.
+* **If it produces a diff:** Commit it and push it to the Dependabot branch, or CI will warn you about the diff in the [`Libcrux extraction completes and is reproducible` step](https://github.com/freedomofpress/securedrop-protocol/blob/9d5b3abbb5eaf60d389d8ef199c4e442726b65fe/.github/workflows/hax.yml#L84-L88).
+* **If it fails:** One or more of the libcrux crates with the new hax version that will need to be addressed, probably by reporting upstream to [`celhabshq/libcrux`](https://github.com/celabshq/libcrux) and waiting for a new release of libcrux itself.
