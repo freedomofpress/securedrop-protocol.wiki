@@ -1,4 +1,16 @@
-**The good news:**  Dependabot will *initiate* the update of `hax-lib` just like any other dependency of our crates.
+**The good news:**  Dependabot will *initiate* the update of `hax-lib` just like any other dependency of our crates.  Or you can do it manually:
+
+```sh-session
+user@sd:~/securedrop-protocol/securedrop-protocol$ cargo update -p hax-lib@0.4.0 --precise 0.4.1
+warning: profiles for the non root package will be ignored, specify profiles at the workspace root:
+package:   /home/user/securedrop-protocol/securedrop-protocol/protocol-minimal/Cargo.toml
+workspace: /home/user/securedrop-protocol/securedrop-protocol/Cargo.toml
+    Updating crates.io index
+    Updating hax-lib v0.4.0 -> v0.4.1
+    Updating hax-lib-macros v0.4.0 -> v0.4.1
+    Updating hax-lib-macros-types v0.4.0 -> v0.4.1
+note: pass `--verbose` to see 80 unchanged dependencies behind latest
+```
 
 **The bad news:**  In our current [verification approach](Verification), we actually have three dependencies on hax:
 1. The `cargo-hax` toolchain
@@ -7,7 +19,7 @@
 
 Dependabot tries to update (2), which propagates back to (1) both in CI and in local setup (see below).  It can't update (3), and sometimes we'll want to update `hax-lib` before libcrux does.
 
-Let's say you're updating from hax v0.3.7 to hax v0.4.0....
+Let's say you're updating from hax v0.4.7 to hax v0.4.1....
 
 
 ## Build the new `hax` container image
