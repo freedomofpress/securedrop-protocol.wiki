@@ -1,3 +1,5 @@
+Let's say you're updating from hax v0.4.7 to hax v0.4.1....
+
 **The good news:**  Dependabot will *initiate* the update of `hax-lib` just like any other dependency of our crates.  Or you can do it manually:
 
 ```sh-session
@@ -18,8 +20,6 @@ note: pass `--verbose` to see 80 unchanged dependencies behind latest
 3. The `hax-lib` crate transitively, via the [libcrux](https://github.com/celabshq/libcrux) crates on which we depend, which have their own `hax-lib` dependencies.
 
 Dependabot tries to update (2), which propagates back to (1) both in CI and in local setup (see below).  It can't update (3), and sometimes we'll want to update `hax-lib` before libcrux does.
-
-Let's say you're updating from hax v0.4.7 to hax v0.4.1....
 
 
 ## Build the new `hax` container image
