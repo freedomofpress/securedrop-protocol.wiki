@@ -38,4 +38,4 @@ In `securedrop-protocol/protocol-minimal`, `CONTAINER=1 make extract` should wor
 
 In `securedrop-protocol/protocol-minimal/proofs/fstar/models`, `CONTAINER=1 make libcrux` should work as usual.
 * **If it produces a diff:** Commit it and push it to the Dependabot branch, or CI will warn you about the diff in the [`Libcrux extraction completes and is reproducible` step](https://github.com/freedomofpress/securedrop-protocol/blob/9d5b3abbb5eaf60d389d8ef199c4e442726b65fe/.github/workflows/hax.yml#L84-L88).
-* **If it fails:** One or more of the libcrux crates has some incompatibility with the new hax version that will need to be addressed, probably by reporting upstream to [`celhabshq/libcrux`](https://github.com/celabshq/libcrux) and waiting for a new release of libcrux itself.
+* **If it fails:** One or more of the libcrux crates has some incompatibility with the new hax version that will need to be addressed, probably by reporting upstream to [`celabshq/libcrux`](https://github.com/celabshq/libcrux) and waiting for a new release of libcrux itself.
