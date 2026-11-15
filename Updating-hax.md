@@ -12,6 +12,7 @@ workspace: /home/user/securedrop-protocol/securedrop-protocol/Cargo.toml
     Updating hax-lib-macros v0.4.0 -> v0.4.1
     Updating hax-lib-macros-types v0.4.0 -> v0.4.1
 note: pass `--verbose` to see 80 unchanged dependencies behind latest
+user@sd:~/securedrop-protocol/securedrop-protocol$ make vet  # ...and update exemptions as needed.
 ```
 
 **The bad news:**  In our current [verification approach](Verification), we actually have three dependencies on hax:
