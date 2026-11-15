@@ -3,7 +3,7 @@ Let's say you're updating from hax v0.4.0 to hax v0.4.1....
 **The good news:**  Dependabot will *initiate* the update of `hax-lib` just like any other dependency of our crates.  Or you can do it manually:
 
 ```sh-session
-user@sd:~/securedrop-protocol/securedrop-protocol$ cargo update -p hax-lib@0.4.0 --precise 0.4.1
+user@sd:~/securedrop-protocol/securedrop-protocol$ cargo update -p hax-lib@0.4.0 --precise 0.4.1 -Z unstable-options --breaking
 warning: profiles for the non root package will be ignored, specify profiles at the workspace root:
 package:   /home/user/securedrop-protocol/securedrop-protocol/protocol-minimal/Cargo.toml
 workspace: /home/user/securedrop-protocol/securedrop-protocol/Cargo.toml
